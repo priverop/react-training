@@ -1,7 +1,5 @@
 # Frontend Coding Challenge — Job Application Tracker
 
-Thank you for your interest in joining our team.
-
 This exercise is designed to evaluate your ability to build a small but realistic frontend application using modern React practices.
 
 The goal is to create a **Job Application Tracker**, a simple SPA where users can manage their job applications.
@@ -72,14 +70,14 @@ Create a form for adding a new job application.
 
 The form must contain:
 
-| Field | Type | Validation |
-|---|---|---|
-| Company | Text | Required |
-| Job Title | Text | Required |
-| Salary | Number | Optional |
-| Status | Select | Required |
-| Job URL | URL | Must be valid URL |
-| Notes | Textarea | Optional |
+| Field     | Type     | Validation        |
+| --------- | -------- | ----------------- |
+| Company   | Text     | Required          |
+| Job Title | Text     | Required          |
+| Salary    | Number   | Optional          |
+| Status    | Select   | Required          |
+| Job URL   | URL      | Must be valid URL |
+| Notes     | Textarea | Optional          |
 
 Use React Hook Form for form handling and validation.
 
