@@ -19,7 +19,7 @@ function App() {
   return (
     <>
       <h1>Job Application Tracker</h1>
-      {listJobs}
+      <div className="my-5">{listJobs}</div>
     </>
   );
 }
