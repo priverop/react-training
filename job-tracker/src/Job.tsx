@@ -26,7 +26,7 @@ export default function Job(props: JobProps) {
       <div>
         <h2>Title: {props.title}</h2>
         <p>Company: {props.company}</p>
-        <p>Salary: {props.salary}</p>
+        <p>Salary: {props.salary}$</p>
         <p>Url: {props.url}</p>
         <p>Notes: {props.notes}</p>
       </div>
