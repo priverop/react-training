@@ -1,7 +1,10 @@
 import { useState } from "react";
-import Job from "./Job";
+import { BrowserRouter, Routes, Route } from "react-router";
+
 import type { JobProps } from "./Job";
+import CreateJob from "./CreateJob.tsx";
 import "./App.css";
+import ViewJobs from "./ViewJobs";
 
 function App() {
   const [jobs, setJobs] = useState<JobProps[]>([
@@ -14,13 +17,15 @@ function App() {
     },
   ]);
 
-  const listJobs = jobs.map((job) => <Job key={job.id} {...job} />);
-
   return (
     <>
       <h1>Job Application Tracker</h1>
-      <a href="/new">Create new</a>
-      <div className="my-5">{listJobs}</div>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<ViewJobs jobs={jobs} />} />
+          <Route path="/new" element={<CreateJob />} />
+        </Routes>
+      </BrowserRouter>
     </>
   );
 }

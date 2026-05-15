@@ -21,7 +21,8 @@ export default function CreateJob() {
   console.error(errors);
   return (
     <>
-      <h1>Create Application Job</h1>
+      <h4>Create Application Job</h4>
+      <a href="/">Back</a>
       <form onSubmit={handleSubmit(onSubmit)}>
         <input
           {...(register("company"), { required: true })}
