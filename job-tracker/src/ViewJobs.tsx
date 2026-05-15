@@ -1,8 +1,16 @@
 import type { JobProps } from "./Job";
 import Job from "./Job";
 
-export default function ViewJobs({ jobs }: { jobs: JobProps[] }) {
-  const listJobs = jobs.map((job) => <Job key={job.id} {...job} />);
+export default function ViewJobs({
+  jobs,
+  handleRemove,
+}: {
+  jobs: JobProps[];
+  handleRemove: (id: number) => void;
+}) {
+  const listJobs = jobs.map((job) => (
+    <Job handleRemove={handleRemove} key={job.id} props={job} />
+  ));
 
   return (
     <>

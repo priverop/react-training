@@ -24,12 +24,19 @@ function App() {
     setJobs([...jobs, { ...job, id: jobs.length, date: new Date() }]);
   }
 
+  function handleRemove(job_id: number) {
+    setJobs(jobs.filter((job) => job.id != job_id));
+  }
+
   return (
     <>
       <h1>Job Application Tracker</h1>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<ViewJobs jobs={jobs} />} />
+          <Route
+            path="/"
+            element={<ViewJobs jobs={jobs} handleRemove={handleRemove} />}
+          />
           <Route path="/new" element={<CreateJob handleForm={handleForm} />} />
         </Routes>
       </BrowserRouter>
