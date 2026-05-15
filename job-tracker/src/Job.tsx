@@ -24,8 +24,11 @@ export default function Job(props: JobProps) {
   return (
     <article className="job-card">
       <div>
-        <h2>{props.title}</h2>
-        <p>{props.company}</p>
+        <h2>Title: {props.title}</h2>
+        <p>Company: {props.company}</p>
+        <p>Salary: {props.salary}</p>
+        <p>Url: {props.url}</p>
+        <p>Notes: {props.notes}</p>
       </div>
       <div className="job-meta">
         <span className={statusClass[props.status]}>{props.status}</span>
