@@ -1,4 +1,5 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { Link, useNavigate } from "react-router";
 import type { JobStatus } from "./Job";
 
 type FormValues = {
@@ -10,32 +11,36 @@ type FormValues = {
   notes: string | null;
 };
 
-export default function CreateJob() {
+export default function CreateJob({ handleForm }: { handleForm: Function }) {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<FormValues>();
-  const onSubmit: SubmitHandler<FormValues> = (data) => console.log(data);
+  const navigate = useNavigate();
+  const onSubmit: SubmitHandler<FormValues> = (data) => {
+    handleForm(data);
+    navigate("/");
+  };
 
   console.error(errors);
   return (
     <>
       <h4>Create Application Job</h4>
-      <a href="/">Back</a>
+      <Link to="/">Back</Link>
       <form onSubmit={handleSubmit(onSubmit)}>
         <input
-          {...(register("company"), { required: true })}
+          {...register("company", { required: true })}
           type="text"
           placeholder="Company name..."
         />
         <input
-          {...(register("title"), { required: true })}
+          {...register("title", { required: true })}
           type="text"
           placeholder="Job title..."
         />
         <input {...register("salary")} type="number" placeholder="Salary..." />
-        <select {...(register("status"), { required: true })}>
+        <select {...register("status", { required: true })}>
           <option value="Applied">Applied</option>
           <option value="Interview">Interview</option>
           <option value="Offer">Offer</option>

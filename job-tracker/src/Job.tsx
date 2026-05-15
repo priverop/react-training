@@ -5,9 +5,12 @@ export type JobStatus = "Applied" | "Interview" | "Offer" | "Rejected";
 export type JobProps = {
   id: number;
   company: string;
-  title: string;
-  status: JobStatus;
   date: Date;
+  notes: string;
+  salary: number;
+  status: JobStatus;
+  title: string;
+  url: string;
 };
 
 const statusClass: Record<JobStatus, string> = {

@@ -7,15 +7,11 @@ import "./App.css";
 import ViewJobs from "./ViewJobs";
 
 function App() {
-  const [jobs, setJobs] = useState<JobProps[]>([
-    {
-      id: 0,
-      company: "company1",
-      title: "job1",
-      status: "Applied",
-      date: new Date(),
-    },
-  ]);
+  const [jobs, setJobs] = useState<JobProps[]>([]);
+
+  function handleForm(job: JobProps) {
+    setJobs([...jobs, { ...job, id: jobs.length, date: new Date() }]);
+  }
 
   return (
     <>
@@ -23,7 +19,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<ViewJobs jobs={jobs} />} />
-          <Route path="/new" element={<CreateJob />} />
+          <Route path="/new" element={<CreateJob handleForm={handleForm} />} />
         </Routes>
       </BrowserRouter>
     </>
