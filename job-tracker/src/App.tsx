@@ -19,6 +19,7 @@ function App() {
   return (
     <>
       <h1>Job Application Tracker</h1>
+      <a href="/new">Create new</a>
       <div className="my-5">{listJobs}</div>
     </>
   );
