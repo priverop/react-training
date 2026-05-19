@@ -42,7 +42,7 @@ export default function Job({
         <span className="job-date">
           {dayjs(props.date).format("DD/MM/YYYY")}
         </span>
-        <Link to="/edit">Edit</Link>
+        <Link to={`${props.id}/edit`}>Edit</Link>
         <span onClick={() => handleRemove(props.id)}>Remove</span>
       </div>
     </article>

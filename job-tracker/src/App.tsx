@@ -38,6 +38,7 @@ function App() {
             element={<ViewJobs jobs={jobs} handleRemove={handleRemove} />}
           />
           <Route path="/new" element={<CreateJob handleForm={handleForm} />} />
+          {/* <Route path="/:id/edit" element={<EditJob />} /> */}
         </Routes>
       </BrowserRouter>
     </>
