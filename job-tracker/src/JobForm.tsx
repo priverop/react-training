@@ -1,8 +1,8 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
-import type { JobProps, JobStatus } from "./Job";
+import type { JobStatus } from "./Job";
 
-type FormValues = {
+export type FormValues = {
   company: string;
   notes?: string;
   salary?: number;

@@ -21,8 +21,12 @@ function App() {
     localStorage.setItem("jobs", JSON.stringify(jobs));
   }, [jobs]);
 
-  function handleForm(job: JobProps) {
+  function handleCreate(job: JobProps) {
     setJobs([...jobs, { ...job, id: jobs.length, date: new Date() }]);
+  }
+
+  function handleEdit(id: number, editedJob: JobProps) {
+    setJobs(jobs.map((job) => (job.id == id ? { ...job, ...editedJob } : job)));
   }
 
   function handleRemove(job_id: number) {
@@ -38,10 +42,13 @@ function App() {
             path="/"
             element={<ViewJobs jobs={jobs} handleRemove={handleRemove} />}
           />
-          <Route path="/new" element={<CreateJob handleForm={handleForm} />} />
+          <Route
+            path="/new"
+            element={<CreateJob handleForm={handleCreate} />}
+          />
           <Route
             path="/:id/edit"
-            element={<EditJob handleForm={handleForm} jobs={jobs} />}
+            element={<EditJob handleForm={handleEdit} jobs={jobs} />}
           />
         </Routes>
       </BrowserRouter>

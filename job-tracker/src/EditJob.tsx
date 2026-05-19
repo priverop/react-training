@@ -7,7 +7,7 @@ export default function EditJob({
   handleForm,
 }: {
   jobs: JobProps[];
-  handleForm: Function;
+  handleForm: (id: number, data: JobProps) => void;
 }) {
   const jobId = useParams().id;
   const job = jobs.find((job) => job.id == Number(jobId));
@@ -19,7 +19,10 @@ export default function EditJob({
     <>
       <h4>Edit Application Job</h4>
       <Link to="/">Back</Link>
-      <JobForm handleForm={handleForm} defaultValues={rest} />
+      <JobForm
+        handleForm={(data: JobProps) => handleForm(id, data)}
+        defaultValues={rest}
+      />
     </>
   );
 }
