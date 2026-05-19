@@ -22,7 +22,7 @@ function App() {
   }, [jobs]);
 
   function handleCreate(job: JobProps) {
-    setJobs([...jobs, { ...job, id: jobs.length, date: new Date() }]);
+    setJobs([...jobs, { ...job, id: Date.now(), date: new Date() }]);
   }
 
   function handleEdit(id: number, editedJob: JobProps) {
