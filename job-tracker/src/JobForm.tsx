@@ -1,22 +1,29 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
-import type { JobStatus } from "./Job";
+import type { JobProps, JobStatus } from "./Job";
 
 type FormValues = {
   company: string;
-  title: string;
-  salary: number | null;
+  notes?: string;
+  salary?: number;
   status: JobStatus;
-  url: string | null;
-  notes: string | null;
+  title: string;
+  url?: string;
 };
 
-export default function JobForm({ handleForm }: { handleForm: Function }) {
+export default function JobForm({
+  handleForm,
+  defaultValues,
+}: {
+  handleForm: Function;
+  defaultValues?: FormValues;
+}) {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormValues>();
+  } = useForm<FormValues>({ defaultValues });
+
   const navigate = useNavigate();
   const onSubmit: SubmitHandler<FormValues> = (data) => {
     handleForm(data);

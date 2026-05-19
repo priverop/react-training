@@ -3,8 +3,9 @@ import { BrowserRouter, Routes, Route } from "react-router";
 
 import type { JobProps } from "./Job";
 import CreateJob from "./CreateJob.tsx";
-import "./App.css";
+import EditJob from "./EditJob.tsx";
 import ViewJobs from "./ViewJobs";
+import "./App.css";
 
 function App() {
   const [jobs, setJobs] = useState<JobProps[]>(() => {
@@ -38,7 +39,10 @@ function App() {
             element={<ViewJobs jobs={jobs} handleRemove={handleRemove} />}
           />
           <Route path="/new" element={<CreateJob handleForm={handleForm} />} />
-          {/* <Route path="/:id/edit" element={<EditJob />} /> */}
+          <Route
+            path="/:id/edit"
+            element={<EditJob handleForm={handleForm} jobs={jobs} />}
+          />
         </Routes>
       </BrowserRouter>
     </>
