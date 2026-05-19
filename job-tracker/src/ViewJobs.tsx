@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { JobProps } from "./Job";
 import Job from "./Job";
 
@@ -14,7 +15,7 @@ export default function ViewJobs({
 
   return (
     <>
-      <a href="/new">Create new</a>
+      <Link to="/new">Create new</Link>
       <div className="my-5">{listJobs}</div>
     </>
   );

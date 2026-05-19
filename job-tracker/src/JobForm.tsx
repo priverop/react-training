@@ -1,15 +1,8 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
-import type { JobStatus } from "./Job";
+import type { JobProps } from "./Job";
 
-export type FormValues = {
-  company: string;
-  notes?: string;
-  salary?: number;
-  status: JobStatus;
-  title: string;
-  url?: string;
-};
+export type FormValues = Omit<JobProps, "id" | "date">;
 
 export default function JobForm({
   handleForm,
@@ -30,28 +23,44 @@ export default function JobForm({
     navigate("/");
   };
 
-  console.error(errors);
-
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <input
-        {...register("company", { required: true })}
+        {...register("company", { required: "Company is required" })}
         type="text"
         placeholder="Company name..."
       />
+      {errors.company && <span role="alert">{errors.company.message}</span>}
       <input
-        {...register("title", { required: true })}
+        {...register("title", { required: "Title is required" })}
         type="text"
         placeholder="Job title..."
       />
-      <input {...register("salary")} type="number" placeholder="Salary..." />
-      <select {...register("status", { required: true })}>
+      {errors.title && <span role="alert">{errors.title.message}</span>}
+      <input
+        {...register("salary", { valueAsNumber: true })}
+        type="number"
+        placeholder="Salary..."
+      />
+      <select {...register("status", { required: "Status is required" })}>
+        <option value="">Select status...</option>
         <option value="Applied">Applied</option>
         <option value="Interview">Interview</option>
         <option value="Offer">Offer</option>
         <option value="Rejected">Rejected</option>
       </select>
-      <input {...register("url")} type="url" placeholder="Job url..." />
+      {errors.status && <span role="alert">{errors.status.message}</span>}
+      <input
+        {...register("url", {
+          pattern: {
+            value: /^https?:\/\/.+\..+/,
+            message: "Must be a valid URL",
+          },
+        })}
+        type="url"
+        placeholder="Job url..."
+      />
+      {errors.url && <span role="alert">{errors.url.message}</span>}
       <textarea {...register("notes")} placeholder="Notes..."></textarea>
       <input type="submit" value="Send" />
     </form>
